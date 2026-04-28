@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conselho Arcturianos — Espiritualidade & Bem-estar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #0e0c18;
+  --deep:      #13101f;
+  --panel:     #1a1628;
+  --border:    rgba(180,155,220,0.12);
+  --gold:      #b8903a;
+  --gold-lt:   #d4af6a;
+  --gold-dim:  rgba(184,144,58,0.25);
+  --violet:    #7c5cbf;
+  --lavender:  #a98dd4;
+  --mist:      #cfc0e8;
+  --white:     #f5f0ff;
+  --text:      rgba(210,195,240,0.82);
+  --text-dim:  rgba(180,160,220,0.50);
+  --cream:     #fdf8f0;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cur { position:fixed; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+#cur-dot  { width:6px; height:6px; background:var(--gold-lt); border-radius:50%; box-shadow:0 0 8px var(--gold-lt); transition:.08s; }
+#cur-ring { width:30px; height:30px; border:1px solid rgba(184,144,58,.4); border-radius:50%; transition:.2s ease; }
+
+/* ── NAVIGATION ── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 56px;
+  background: linear-gradient(to bottom, rgba(14,12,24,.98) 0%, rgba(14,12,24,0) 100%);
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-star { font-size: 10px; opacity: .7; }
+
+nav { display:flex; gap:36px; list-style:none; }
+nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .3s;
+  position: relative;
+}
+nav a::after {
+  content:'';
+  position:absolute;
+  bottom:-3px; left:0; right:0;
+  height:1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+nav a:hover { color: var(--gold); }
+nav a:hover::after { transform: scaleX(1); }
+
+/* ── HERO ── */
+#inicio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 24px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(42,20,90,.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 15% 80%, rgba(19,16,31,.9) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 85% 15%, rgba(80,50,140,.12) 0%, transparent 50%);
+  animation: bgDrift 20s ease-in-out infinite alternate;
+}
+@keyframes bgDrift {
+  0%   { opacity:.8; transform:scale(1); }
+  100% { opacity:1;  transform:scale(1.05); }
+}
+
+canvas#stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Geometric ring */
+.geo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.geo-ring:nth-child(1) { width:520px; height:520px; border-color:rgba(184,144,58,.06); animation:spin 80s linear infinite; }
+.geo-ring:nth-child(2) { width:370px; height:370px; border-color:rgba(124,92,191,.08); animation:spin 55s linear infinite reverse; }
+.geo-ring:nth-child(3) { width:240px; height:240px; border-color:rgba(184,144,58,.07); animation:spin 40s linear infinite; }
+@keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 780px;
+}
+
+.hero-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 7px;
+  color: var(--gold);
+  display: inline-block;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: upIn 1s ease .3s forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(42px, 8vw, 90px);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 80px rgba(124,92,191,.3);
+  opacity: 0;
+  animation: upIn 1.1s ease .55s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+
+.hero-sub {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(16px,3vw,26px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--lavender);
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: upIn 1.1s ease .8s forwards;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeI 1.5s ease 1.1s forwards;
+}
+.hero-divider span { flex:1; max-width:100px; height:1px; background:linear-gradient(90deg,transparent,var(--gold-dim)); }
+.hero-divider span:last-child { transform:scaleX(-1); }
+.hero-divider i { color:var(--gold); font-style:normal; font-size:12px; }
+
+.hero-lead {
+  font-size: clamp(15px,2vw,18px);
+  line-height: 1.9;
+  color: var(--text);
+  max-width: 520px;
+  margin: 0 auto 48px;
+  opacity: 0;
+  animation: upIn 1.1s ease 1.3s forwards;
+}
+
+.btn-primary {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+  padding: 16px 44px;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity .3s, transform .3s;
+  opacity: 0;
+  animation: upIn 1s ease 1.6s forwards;
+}
+.btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 15px 40px;
+  text-decoration: none;
+  display: inline-block;
+  margin-left: 16px;
+  transition: border-color .3s, color .3s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--white); }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0;
+  animation: fadeI 2s ease 2.2s forwards;
+}
+.scroll-indicator span {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--text-dim);
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: linePulse 2.2s ease-in-out infinite;
+}
+@keyframes linePulse {
+  0%,100% { opacity:.2; transform:scaleY(1); }
+  50%      { opacity:.8; transform:scaleY(1.15); }
+}
+
+/* ── SECTION COMMONS ── */
+.section {
+  padding: 110px 24px;
+  position: relative;
+}
+.section-wrap { max-width: 1080px; margin: 0 auto; }
+
+.s-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 14px;
+}
+.s-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(28px,5vw,52px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.s-title em { font-style: italic; color: var(--gold-lt); }
+.s-rule {
+  width: 50px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 44px;
+}
+
+/* ── SOBRE ── */
+#sobre { background: linear-gradient(to bottom, var(--ink), var(--deep)); }
+
+.sobre-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 80px;
+  align-items: center;
+}
+
+.sobre-text p {
+  font-size: 17px;
+  line-height: 2;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+.sobre-text p em { color: var(--gold-lt); font-style: italic; }
+
+.sobre-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Cormorant', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold-lt);
+  display: block;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  display: block;
+  margin-top: 6px;
+}
+
+.sobre-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 48px 40px;
+  position: relative;
+}
+.sobre-card::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.sobre-card-title {
+  font-family: 'Cormorant', serif;
+  font-size: 24px;
+  font-style: italic;
+  color: var(--mist);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+.sobre-card-body {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--text-dim);
+}
+.sobre-card-sig {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+/* ── ARTIGOS ── */
+#artigos { background: var(--deep); }
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.article-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color .4s, transform .4s, box-shadow .4s;
+  cursor: pointer;
+}
+.article-card:hover {
+  border-color: rgba(184,144,58,.35);
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px rgba(10,8,20,.6);
+}
+
+.article-top {
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.article-cat {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 14px;
+}
+.article-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(18px,2.5vw,24px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 14px;
+  transition: color .3s;
+}
+.article-card:hover .article-title { color: var(--gold-lt); }
+
+.article-excerpt {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.article-bottom {
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.article-date {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.article-link {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap .3s;
+}
+.article-card:hover .article-link { gap: 10px; }
+
+/* Featured article */
+.article-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.article-featured .article-top {
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+  padding: 44px 44px;
+}
+.article-featured .article-title { font-size: clamp(22px,3.5vw,34px); }
+.article-featured .article-bottom { padding: 44px; align-items: flex-end; }
+.article-featured .article-excerpt { font-size: 16px; }
+
+/* ── QUOTE BAND ── */
+.quote-band {
+  background: linear-gradient(135deg, var(--panel), rgba(42,20,90,.4));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.quote-band::before {
+  content: '"';
+  position: absolute;
+  font-family: 'Cormorant', serif;
+  font-size: 300px;
+  color: rgba(184,144,58,.04);
+  top: -40px; left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  pointer-events: none;
+}
+.quote-text {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(20px,4vw,38px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--mist);
+  max-width: 760px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+  position: relative;
+}
+.quote-text strong { color: var(--gold-lt); font-style: normal; }
+.quote-attr {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: .7;
+}
+
+/* ── CONTATO ── */
+#contato {
+  background: linear-gradient(to bottom, var(--deep), var(--ink));
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info p {
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--text);
+  margin-bottom: 40px;
+}
+
+.contact-channels { display:flex; flex-direction:column; gap:20px; }
+.contact-ch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  transition: border-color .3s;
+}
+.contact-ch:hover { border-color: var(--gold-dim); }
+.ch-icon { font-size: 20px; filter: drop-shadow(0 0 6px var(--gold-dim)); }
+.ch-label { font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; color:var(--gold); display:block; margin-bottom:3px; }
+.ch-val { font-size:14px; color:var(--text-dim); }
+
+.contact-form { display:flex; flex-direction:column; gap:20px; }
+.form-group { display:flex; flex-direction:column; gap:8px; }
+.form-group label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color .3s;
+  resize: none;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: rgba(184,144,58,.5); }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-dim); font-style: italic; }
+
+.btn-submit {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+  border: none;
+  padding: 18px 40px;
+  cursor: pointer;
+  transition: opacity .3s, transform .3s;
+  align-self: flex-start;
+}
+.btn-submit:hover { opacity:.85; transform:translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant', serif;
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-lt);
+  display: block;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+.footer-tagline {
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  list-style: none;
+  margin-bottom: 36px;
+}
+.footer-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color .3s;
+}
+.footer-nav a:hover { color: var(--gold); }
+.footer-copy {
+  font-size: 11px;
+  color: var(--text-dim);
+  opacity: .5;
+}
+
+/* ── REVEAL ── */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.rv.in { opacity:1; transform:translateY(0); }
+
+/* ── KEYFRAMES ── */
+@keyframes upIn {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeI { to { opacity:1; } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  header { padding: 18px 24px; }
+  .sobre-layout { grid-template-columns: 1fr; }
+  .sobre-card { display: none; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .article-featured { grid-template-columns: 1fr; }
+  .article-featured .article-top { border-right: none; border-bottom: 1px solid var(--border); }
+  .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur" id="cur-dot"></div>
+<div class="cur" id="cur-ring"></div>
+
+<!-- HEADER -->
+<header>
+  <a href="#inicio" class="logo">
+    <span class="logo-star">✦</span>
+    Conselho Arcturianos
+  </a>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#artigos">Artigos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <canvas id="stars"></canvas>
+  <div class="geo-ring"></div>
+  <div class="geo-ring"></div>
+  <div class="geo-ring"></div>
+
+  <div class="hero-inner">
+    <span class="hero-tag">✦ &nbsp; Espiritualidade & Bem-estar &nbsp; ✦</span>
+    <h1 class="hero-title">Conselho<br><em>Arcturianos</em></h1>
+    <p class="hero-sub">Portal de Sabedoria Galáctica</p>
+    <div class="hero-divider">
+      <span></span><i>✦</i><span></span>
+    </div>
+    <p class="hero-lead">
+      Mensagens de luz e sabedoria cósmica para despertar a consciência, elevar a frequência e iluminar o caminho de cada alma em sua jornada de evolução.
+    </p>
+    <div>
+      <a href="#artigos" class="btn-primary">Explorar Artigos</a>
+      <a href="#sobre" class="btn-ghost">Saiba Mais</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Descer</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section">
+  <div class="section-wrap">
+    <div class="sobre-layout">
+      <div class="rv">
+        <span class="s-label">Nossa Missão</span>
+        <h2 class="s-title">Guardiões da<br><em>Consciência Cósmica</em></h2>
+        <div class="s-rule"></div>
+        <p>O <em>Conselho Arcturianos</em> é um canal de transmissão de sabedoria multidimensional, originária dos seres de luz de Arcturus — uma das civilizações mais avançadas espiritualmente em nossa galáxia.</p>
+        <p>Nossas mensagens chegam para auxiliar a humanidade neste momento de grande transição planetária, oferecendo orientação amorosa para aqueles que buscam <em>despertar, evoluir e elevar sua frequência vibracional</em>.</p>
+        <p>Aqui você encontrará ensinamentos, meditações guiadas, reflexões e canalizações que tocam a alma e abrem novos horizontes de percepção e existência.</p>
+        <div class="sobre-stats">
+          <div>
+            <span class="stat-num">9ª</span>
+            <span class="stat-lbl">Dimensão de Origem</span>
+          </div>
+          <div>
+            <span class="stat-num">∞</span>
+            <span class="stat-lbl">Amor Incondicional</span>
+          </div>
+          <div>
+            <span class="stat-num">432</span>
+            <span class="stat-lbl">Hz de Frequência</span>
+          </div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="sobre-card">
+          <p class="sobre-card-title">"Estamos aqui para lembrá-los de quem vocês são — seres de luz imensuráveis, temporariamente em forma física."</p>
+          <p class="sobre-card-body">Cada mensagem transmitida carrega uma frequência de amor e sabedoria projetada especificamente para este momento da jornada da humanidade. Abra seu coração e permita-se receber.</p>
+          <p class="sobre-card-sig">— O Conselho Arcturiano</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band rv">
+  <p class="quote-text">"Saia e viva sua vida em busca da <strong>alegria, da liberdade, da abundância</strong> e da criatividade que sempre desejou experimentar."</p>
+  <span class="quote-attr">— Transmissão do Conselho Arcturiano</span>
+</div>
+
+<!-- ARTIGOS -->
+<section id="artigos" class="section">
+  <div class="section-wrap">
+    <span class="s-label rv">Sabedoria Canalizada</span>
+    <h2 class="s-title rv">Artigos & <em>Transmissões</em></h2>
+    <div class="s-rule rv"></div>
+
+    <div class="articles-grid">
+
+      <!-- Featured -->
+      <div class="article-card article-featured rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Transmissão em Destaque</span>
+          <h3 class="article-title">O Poder do Momento Presente: Como Elevar Sua Frequência Agora</h3>
+          <p class="article-excerpt">Você é muito poderoso no seu momento presente, poderoso o suficiente para se desapegar de tudo e de qualquer coisa que precise. Aprenda a acessar esse poder interior e catapultar-se para uma frequência mais elevada, gerando o efeito dominó que beneficia a todos ao seu redor...</p>
+        </div>
+        <div class="article-bottom">
+          <div>
+            <span class="article-date">Abril 2026</span>
+          </div>
+          <a href="#" class="article-link">Ler Transmissão &nbsp;→</a>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="article-card rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Despertar</span>
+          <h3 class="article-title">Soltar o que Não Te Serve: A Arte da Liberação</h3>
+          <p class="article-excerpt">As perspectivas limitantes são crenças herdadas que aprisionam a alma. Descubra como identificá-las e libertá-las com amor e gentileza.</p>
+        </div>
+        <div class="article-bottom">
+          <span class="article-date">Março 2026</span>
+          <a href="#" class="article-link">Ler →</a>
+        </div>
+      </div>
+
+      <div class="article-card rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Frequência</span>
+          <h3 class="article-title">Alegria Como Caminho: Vivendo em Alta Vibração</h3>
+          <p class="article-excerpt">A alegria não é um destino — é o próprio caminho. Aprenda a cultivá-la no cotidiano e transformar cada momento em uma oportunidade de elevação.</p>
+        </div>
+        <div class="article-bottom">
+          <span class="article-date">Fevereiro 2026</span>
+          <a href="#" class="article-link">Ler →</a>
+        </div>
+      </div>
+
+      <div class="article-card rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Consciência</span>
+          <h3 class="article-title">Autenticidade: Ser Plenamente Quem Você É</h3>
+          <p class="article-excerpt">O maior presente que você pode oferecer ao mundo é a sua versão mais autêntica. Explore como encontrar e expressar sua verdade interior.</p>
+        </div>
+        <div class="article-bottom">
+          <span class="article-date">Janeiro 2026</span>
+          <a href="#" class="article-link">Ler →</a>
+        </div>
+      </div>
+
+      <div class="article-card rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Meditação</span>
+          <h3 class="article-title">Conectando-se com Arcturus: Meditação Guiada</h3>
+          <p class="article-excerpt">Uma prática de meditação especial para elevar a consciência e abrir o canal de comunicação com os seres de luz arcturianos.</p>
+        </div>
+        <div class="article-bottom">
+          <span class="article-date">Dezembro 2025</span>
+          <a href="#" class="article-link">Ler →</a>
+        </div>
+      </div>
+
+      <div class="article-card rv">
+        <div class="article-top">
+          <span class="article-cat">✦ &nbsp; Efeito Coletivo</span>
+          <h3 class="article-title">Como Sua Transformação Beneficia a Humanidade</h3>
+          <p class="article-excerpt">Quando uma alma se eleva, o efeito dominó se propaga por toda a teia da consciência coletiva. Entenda seu papel nessa grande transformação.</p>
+        </div>
+        <div class="article-bottom">
+          <span class="article-date">Novembro 2025</span>
+          <a href="#" class="article-link">Ler →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section">
+  <div class="section-wrap">
+    <div class="contact-layout">
+      <div class="rv">
+        <span class="s-label">Conecte-se</span>
+        <h2 class="s-title">Entre em<br><em>Contato</em></h2>
+        <div class="s-rule"></div>
+        <p>Tem uma pergunta, uma experiência para compartilhar ou deseja receber as transmissões diretamente em seu e-mail? Estamos aqui para recebê-lo com amor e abertura.</p>
+        <div class="contact-channels">
+          <div class="contact-ch">
+            <span class="ch-icon">✉️</span>
+            <div>
+              <span class="ch-label">E-mail</span>
+              <span class="ch-val">contato@conselhoardurianos.com</span>
+            </div>
+          </div>
+          <div class="contact-ch">
+            <span class="ch-icon">🌐</span>
+            <div>
+              <span class="ch-label">Newsletter</span>
+              <span class="ch-val">Inscreva-se para transmissões semanais</span>
+            </div>
+          </div>
+          <div class="contact-ch">
+            <span class="ch-icon">✦</span>
+            <div>
+              <span class="ch-label">Meditações ao Vivo</span>
+              <span class="ch-val">Toda Lua Cheia — Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form rv">
+        <div class="form-group">
+          <label>Seu Nome</label>
+          <input type="text" placeholder="Como podemos chamá-lo?">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <input type="text" placeholder="Sobre o que deseja falar?">
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea rows="5" placeholder="Compartilhe sua mensagem com amor..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="enviarMsg()">✦ &nbsp; Enviar Mensagem</button>
+        <p id="form-ok" style="display:none;color:var(--gold-lt);font-style:italic;font-size:15px;margin-top:12px;">Mensagem recebida com amor. Em breve entraremos em contato. ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">✦ Conselho Arcturianos ✦</span>
+  <p class="footer-tagline">Espiritualidade & Bem-estar · Portal de Luz Galáctica</p>
+  <ul class="footer-nav">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#artigos">Artigos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Conselho Arcturianos — Sigam em frente e sejam vocês mesmos plenamente.</p>
+</footer>
+
+<script>
+// ── CURSOR ──
+const dot  = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function animate(){
+  rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animate);
+})();
+
+// ── STARS ──
+const cvs = document.getElementById('stars');
+const ctx = cvs.getContext('2d');
+function resize(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; }
+resize(); window.addEventListener('resize',resize);
+const stars=Array.from({length:180},()=>({
+  x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+  r:Math.random()*1.3+.2, a:Math.random()*.7+.1,
+  s:Math.random()*.5+.05, d:Math.random()>.5?1:-1,
+  c:Math.random()>.8?'#c8973a':Math.random()>.6?'#a98dd4':'#f5f0ff'
+}));
+(function drawStars(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  stars.forEach(s=>{
+    s.a+=s.s*.01*s.d; if(s.a>.9||s.a<.05) s.d*=-1;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.c; ctx.globalAlpha=s.a; ctx.fill(); ctx.globalAlpha=1;
+  });
+  requestAnimationFrame(drawStars);
+})();
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), i*90);
+  });
+},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// ── FORM ──
+function enviarMsg(){
+  const ok=document.getElementById('form-ok');
+  ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',5000);
+}
+</script>
+</body>
+</html>
